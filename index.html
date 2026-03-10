@@ -32,6 +32,37 @@
         ::-webkit-scrollbar-track { background: #f1f1f1; }
         ::-webkit-scrollbar-thumb { background: #888; border-radius: 4px;}
         ::-webkit-scrollbar-thumb:hover { background: #555; }
+
+        /* Regole per la stampa (Nasconde UI e mostra solo il canvas) */
+        @media print {
+            @page {
+                size: landscape; /* Imposta la pagina in orizzontale */
+                margin: 0; /* Rimuove i margini predefiniti della pagina */
+            }
+            header, aside, p.text-xs {
+                display: none !important; /* Nasconde header, sidebar e suggerimenti */
+            }
+            body, main, section {
+                display: block !important;
+                width: 100% !important;
+                height: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background-color: white !important;
+            }
+            #collage-canvas {
+                width: 100vw !important;
+                height: 100vh !important;
+                border: none !important;
+                box-shadow: none !important;
+                -webkit-print-color-adjust: exact !important; /* Forza la stampa dei colori di sfondo */
+                print-color-adjust: exact !important;
+            }
+            .word {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
     </style>
 </head>
 <body class="bg-gray-100 h-screen overflow-hidden flex flex-col">
@@ -39,7 +70,7 @@
     <!-- Header -->
     <header class="bg-white shadow-md p-4 flex justify-between items-center z-10">
         <div>
-            <h1 class="text-2xl font-bold text-gray-800">Il Mio Collage: Dallo Stigma alla Cura</h1>
+            <h1 class="text-2xl font-bold text-gray-800">Il Mio Collage: Dall'Odio alla Cura</h1>
             <p class="text-sm text-gray-500">Trascina le parole dalle colonne laterali verso la tela centrale per creare la tua composizione.</p>
         </div>
         <button onclick="window.print()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded shadow font-semibold transition">
@@ -56,7 +87,6 @@
             
             <div draggable="true" class="word word-odio p-2 cursor-move w-max transform -rotate-2">Sfigato</div>
             <div draggable="true" class="word word-odio p-2 cursor-move w-max transform rotate-1">Diverso</div>
-            <div draggable="true" class="word word-odio p-2 cursor-move w-max transform -rotate-3 text-sm">Non ce la farai mai</div>
             <div draggable="true" class="word word-odio p-2 cursor-move w-max transform rotate-2">Incapace</div>
             <div draggable="true" class="word word-odio p-2 cursor-move w-max transform -rotate-1">Invisibile</div>
             <div draggable="true" class="word word-odio p-2 cursor-move w-max transform rotate-3">Grasso</div>
@@ -74,7 +104,7 @@
                 <!-- Dropzone overlay per visibilità -->
                 <div class="absolute inset-0 pointer-events-none opacity-10 bg-[url('https://www.transparenttextures.com/patterns/paper-fibers.png')]"></div>
                 
-                <div class="absolute top-4 left-4 text-gray-500 font-bold opacity-30 text-2xl" style="font-family: 'Permanent Marker', cursive;">STIGMA</div>
+                <div class="absolute top-4 left-4 text-gray-500 font-bold opacity-30 text-2xl" style="font-family: 'Permanent Marker', cursive;">ODIO</div>
                 <div class="absolute bottom-4 right-4 text-pink-500 font-bold opacity-30 text-4xl" style="font-family: 'Caveat', cursive;">CURA</div>
             </div>
             <p class="text-xs text-gray-500 mt-2 text-center">Suggerimento: Una volta posizionate le parole, clicca "Stampa / Salva in PDF" in alto a destra o fai uno screenshot dello schermo.</p>
@@ -92,7 +122,6 @@
             <div draggable="true" class="word word-cura p-2 cursor-move w-max transform -rotate-3">Valore</div>
             <div draggable="true" class="word word-cura p-2 cursor-move w-max transform rotate-2 text-xl">Accoglienza</div>
             <div draggable="true" class="word word-cura p-2 cursor-move w-max transform -rotate-1 text-2xl">Coraggio</div>
-            <div draggable="true" class="word word-cura p-2 cursor-move w-max transform rotate-3">Sei Importante</div>
             <div draggable="true" class="word word-cura p-2 cursor-move w-max transform -rotate-2">Gentilezza</div>
             
             <p class="text-xs text-pink-400 mt-4 italic text-center">Rappresentano la trasformazione, l'inclusione e il supporto reciproco.</p>
